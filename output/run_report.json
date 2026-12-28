@@ -1,0 +1,170 @@
+{
+  "run_id": "run-20270408T170727Z-0acb49",
+  "status": "SUCCESS",
+  "timestamp": "2027-04-08T17:07:27.919659Z",
+  "dry_run": false,
+  "account_id": "123456789012",
+  "regions": [
+    "us-east-1"
+  ],
+  "enabled_scanners": [
+    "ebs",
+    "rds",
+    "s3"
+  ],
+  "cloudwatch_metrics_published": 20,
+  "metrics": {
+    "discovered_total": 2,
+    "discovered_by_type": {
+      "ebs": 1,
+      "rds": 1
+    },
+    "notifications_succeeded": 0,
+    "notifications_failed": 0,
+    "in_grace_period": 0,
+    "grace_periods_reset": 0,
+    "snapshots_pending": 0,
+    "snapshots_completed": 2,
+    "snapshots_failed": 0,
+    "cleanup_succeeded": 2,
+    "cleanup_failed": 0,
+    "resources_skipped": 2,
+    "resources_protected": 3,
+    "resources_indeterminate": 1,
+    "resources_unsupported": 1,
+    "estimated_gross_monthly_savings_usd": 38.57,
+    "estimated_backup_cost_monthly_usd": 9.75,
+    "estimated_net_monthly_savings_usd": 28.82,
+    "actual_realized_monthly_savings_usd": 0.0,
+    "run_aborted": 0,
+    "run_succeeded": 1
+  },
+  "roi": {
+    "pricing_disclaimer": "Illustrative configurable pricing assumptions for estimation only \u2014 NOT verified current AWS prices or actual realized savings.",
+    "actual_realized_note": "Actual realized savings are $0.00 in local simulation and can only be confirmed via live AWS Cost Explorer / Cost and Usage Report (CUR) after deployment.",
+    "estimated_gross_monthly_savings_usd": 38.57,
+    "estimated_backup_and_archival_cost_usd": 9.75,
+    "estimated_net_monthly_savings_usd": 28.82,
+    "actual_realized_monthly_savings_usd": 0.0,
+    "estimated_dev_hours": 5.5,
+    "hourly_rate_usd": 35.0,
+    "estimated_development_cost_usd": 192.5,
+    "payback_period_months": 6.68,
+    "payback_period_display": "6.68 months",
+    "annual_roi_percent": 79.66,
+    "annual_roi_display": "79.66%",
+    "per_resource": [
+      {
+        "resource_type": "ebs",
+        "resource_id": "vol-0e5fc20bd1230bdd1",
+        "region": "us-east-1",
+        "state": "CLEANED_UP",
+        "estimated_gross_monthly_savings_usd": 8.0,
+        "estimated_backup_archival_cost_usd": 5.0,
+        "estimated_net_monthly_savings_usd": 3.0
+      },
+      {
+        "resource_type": "rds",
+        "resource_id": "dev-idle-db",
+        "region": "us-east-1",
+        "state": "CLEANED_UP",
+        "estimated_gross_monthly_savings_usd": 30.57,
+        "estimated_backup_archival_cost_usd": 4.75,
+        "estimated_net_monthly_savings_usd": 25.82
+      }
+    ]
+  },
+  "resources": [
+    {
+      "resource_type": "ebs",
+      "resource_id": "vol-df57092efc4de903b",
+      "region": "us-east-1",
+      "previous_state": "NONE",
+      "new_state": "PROTECTED",
+      "action": "SKIP_PROTECTED",
+      "reason": "excluded_by_tag:DoNotDelete=true",
+      "owner_email": null,
+      "savings_eligible": false,
+      "estimated_monthly_savings_usd": 6.4,
+      "estimated_backup_monthly_cost_usd": 4.0
+    },
+    {
+      "resource_type": "rds",
+      "resource_id": "dev-sparse-db",
+      "region": "us-east-1",
+      "previous_state": "NONE",
+      "new_state": "INDETERMINATE",
+      "action": "SKIP_INDETERMINATE",
+      "reason": "insufficient_cloudwatch_datapoints",
+      "owner_email": null,
+      "savings_eligible": false,
+      "estimated_monthly_savings_usd": 0.0,
+      "estimated_backup_monthly_cost_usd": 0.0
+    },
+    {
+      "resource_type": "rds",
+      "resource_id": "dev-protected-db",
+      "region": "us-east-1",
+      "previous_state": "NONE",
+      "new_state": "PROTECTED",
+      "action": "SKIP_PROTECTED",
+      "reason": "rds_deletion_protection_enabled",
+      "owner_email": "dba@example.com",
+      "savings_eligible": false,
+      "estimated_monthly_savings_usd": 29.42,
+      "estimated_backup_monthly_cost_usd": 3.8
+    },
+    {
+      "resource_type": "s3",
+      "resource_id": "dev-analytics-bucket/reports/keep_legal.csv",
+      "region": "us-east-1",
+      "previous_state": "NONE",
+      "new_state": "PROTECTED",
+      "action": "SKIP_PROTECTED",
+      "reason": "excluded_by_tag:DoNotDelete=true",
+      "owner_email": null,
+      "savings_eligible": false,
+      "estimated_monthly_savings_usd": 0.0,
+      "estimated_backup_monthly_cost_usd": 0.0
+    },
+    {
+      "resource_type": "s3",
+      "resource_id": "versioned-logs-bucket/*",
+      "region": "us-east-1",
+      "previous_state": "NONE",
+      "new_state": "UNSUPPORTED",
+      "action": "SKIP_UNSUPPORTED",
+      "reason": "versioned_bucket_unsupported:Enabled",
+      "owner_email": null,
+      "savings_eligible": false,
+      "estimated_monthly_savings_usd": 0.0,
+      "estimated_backup_monthly_cost_usd": 0.0
+    },
+    {
+      "resource_type": "ebs",
+      "resource_id": "vol-0e5fc20bd1230bdd1",
+      "region": "us-east-1",
+      "previous_state": "SNAPSHOT_PENDING",
+      "new_state": "CLEANED_UP",
+      "action": "DELETE_VERIFIED_RESOURCE",
+      "reason": "ebs_volume_deleted",
+      "owner_email": "platform-team@example.com",
+      "savings_eligible": true,
+      "estimated_monthly_savings_usd": 8.0,
+      "estimated_backup_monthly_cost_usd": 5.0
+    },
+    {
+      "resource_type": "rds",
+      "resource_id": "dev-idle-db",
+      "region": "us-east-1",
+      "previous_state": "SNAPSHOT_PENDING",
+      "new_state": "CLEANED_UP",
+      "action": "DELETE_VERIFIED_RESOURCE",
+      "reason": "rds_instance_deleted",
+      "owner_email": "platform-team@example.com",
+      "savings_eligible": true,
+      "estimated_monthly_savings_usd": 30.57,
+      "estimated_backup_monthly_cost_usd": 4.75
+    }
+  ]
+}

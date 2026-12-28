@@ -1,0 +1,6 @@
+# Required / supported environment variables for AWS Lambda deployment
+# Do NOT put real AWS access keys here — Lambda uses its execution IAM role.
+
+CONFIG_PATH=config.json
+DRY_RUN=true
+OUTPUT_DIR=/tmp/cloud-hygiene-output

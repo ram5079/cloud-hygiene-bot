@@ -1,0 +1,53 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IdentityGuard",
+      "Effect": "Allow",
+      "Action": ["sts:GetCallerIdentity"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyResourceDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSnapshots",
+        "rds:DescribeDBInstances",
+        "rds:DescribeDBSnapshots",
+        "rds:ListTagsForResource",
+        "cloudwatch:GetMetricStatistics",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
+        "s3:GetBucketVersioning",
+        "s3:GetBucketTagging",
+        "s3:GetObjectTagging",
+        "s3:HeadObject"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyStateLookup",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:Scan", "dynamodb:DescribeTable"],
+      "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/cloud-hygiene-resource-state"
+    },
+    {
+      "Sid": "BotTelemetryMetricsOnly",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutMetricData"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "cloudwatch:namespace": "CloudHygieneBot"
+        }
+      }
+    },
+    {
+      "Sid": "LambdaCloudWatchLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/lambda/cloud-hygiene-bot:*"
+    }
+  ]
+}

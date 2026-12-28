@@ -1,0 +1,13 @@
+{
+  "Name": "cloud-hygiene-bot-daily",
+  "Description": "Daily scheduled trigger for Cloud Hygiene and Cost-Optimization Bot (non-production accounts only). Example template — NOT deployed.",
+  "ScheduleExpression": "cron(0 2 * * ? *)",
+  "State": "DISABLED",
+  "Targets": [
+    {
+      "Id": "CloudHygieneBotLambda",
+      "Arn": "arn:aws:lambda:us-east-1:123456789012:function:cloud-hygiene-bot",
+      "Input": "{\"source\":\"aws.events\",\"trigger\":\"daily-hygiene-scan\"}"
+    }
+  ]
+}

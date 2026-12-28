@@ -1,0 +1,99 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "IdentityGuard",
+      "Effect": "Allow",
+      "Action": ["sts:GetCallerIdentity"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ResourceDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVolumes",
+        "ec2:DescribeSnapshots",
+        "rds:DescribeDBInstances",
+        "rds:DescribeDBSnapshots",
+        "rds:ListTagsForResource",
+        "cloudwatch:GetMetricStatistics",
+        "s3:ListAllMyBuckets",
+        "s3:ListBucket",
+        "s3:GetBucketVersioning",
+        "s3:GetBucketTagging",
+        "s3:GetObjectTagging",
+        "s3:HeadObject"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EbsBackupAndCleanup",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateSnapshot",
+        "ec2:CreateTags",
+        "ec2:DeleteVolume"
+      ],
+      "Resource": [
+        "arn:aws:ec2:us-east-1:123456789012:volume/*",
+        "arn:aws:ec2:us-east-1:123456789012:snapshot/*"
+      ]
+    },
+    {
+      "Sid": "RdsBackupAndCleanup",
+      "Effect": "Allow",
+      "Action": [
+        "rds:CreateDBSnapshot",
+        "rds:AddTagsToResource",
+        "rds:DeleteDBInstance"
+      ],
+      "Resource": [
+        "arn:aws:rds:us-east-1:123456789012:db:*",
+        "arn:aws:rds:us-east-1:123456789012:snapshot:hygiene-*"
+      ]
+    },
+    {
+      "Sid": "S3SafeArchival",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": [
+        "arn:aws:s3:::YOUR-NONPROD-SOURCE-BUCKET/*",
+        "arn:aws:s3:::YOUR-NONPROD-ARCHIVE-BUCKET/*"
+      ]
+    },
+    {
+      "Sid": "StateTrackingDynamoDB",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:Scan"
+      ],
+      "Resource": "arn:aws:dynamodb:us-east-1:123456789012:table/cloud-hygiene-resource-state"
+    },
+    {
+      "Sid": "NotificationsSNS",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:us-east-1:123456789012:cloud-hygiene-notifications"
+    },
+    {
+      "Sid": "BotTelemetryMetricsOnly",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutMetricData"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "cloudwatch:namespace": "CloudHygieneBot"
+        }
+      }
+    },
+    {
+      "Sid": "LambdaCloudWatchLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:123456789012:log-group:/aws/lambda/cloud-hygiene-bot:*"
+    }
+  ]
+}

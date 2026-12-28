@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Hygiene Bot — Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --accent: #1d4ed8; --warn-bg: #fffbeb; --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: #fff; background: #334155; }
+    .notice { background: var(--warn-bg); border-left: 4px solid var(--warn-border); padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.empty { text-align: center; color: var(--muted); padding: 20px; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 0.82rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; color: #fff; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+    footer { color: var(--muted); font-size: 0.8rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Cloud Hygiene &amp; Cost-Optimization Bot</h1>
+        <div class="meta">Run ID: <code>run-20270408T170727Z-0acb49</code> &bull; Account: <code>123456789012</code> &bull; Mode: <strong>APPLY (Mock Environment)</strong> &bull; 2027-04-08T17:07:27.919659Z</div>
+      </div>
+      <span class="pill">SUCCESS</span>
+    </header>
+
+    <div class="notice">
+      <strong>Disclaimers:</strong> Illustrative configurable pricing assumptions for estimation only — NOT verified current AWS prices or actual realized savings. Actual realized savings are $0.00 in local simulation and can only be confirmed via live AWS Cost Explorer / Cost and Usage Report (CUR) after deployment.
+      <br>S3 staleness uses <code>LastModified</code> as a <strong>proxy</strong> (not last-access time).
+      SNS publish success confirms topic acceptance only — it does not guarantee owners received or read emails.
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="kpi-label">Idle Discovered</div><div class="kpi-val">2</div></div>
+      <div class="card"><div class="kpi-label">Notified (OK / Fail)</div><div class="kpi-val">0 / 0</div></div>
+      <div class="card"><div class="kpi-label">In Grace / Reset</div><div class="kpi-val">0 / 0</div></div>
+      <div class="card"><div class="kpi-label">Snapshots (Pend/OK/Fail)</div><div class="kpi-val">0 / 2 / 0</div></div>
+      <div class="card"><div class="kpi-label">Cleaned Up (OK / Fail)</div><div class="kpi-val">2 / 0</div></div>
+      <div class="card"><div class="kpi-label">Protected / Skipped</div><div class="kpi-val">3 / 2</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><div class="kpi-label">Est. Gross Monthly Savings</div><div class="kpi-val">$38.57</div></div>
+      <div class="card"><div class="kpi-label">Est. Backup / Archive Cost</div><div class="kpi-val">$9.75</div></div>
+      <div class="card"><div class="kpi-label">Est. Net Monthly Savings</div><div class="kpi-val">$28.82</div></div>
+      <div class="card"><div class="kpi-label">Actual Realized Savings</div><div class="kpi-val">$0.00</div></div>
+      <div class="card"><div class="kpi-label">Est. Dev Cost (5.5h @ $35)</div><div class="kpi-val">$192.50</div></div>
+      <div class="card"><div class="kpi-label">Payback / Annual ROI</div><div class="kpi-val">6.68 months / 79.66%</div></div>
+    </div>
+
+    <div class="section">
+      <h2>Evaluated Resources</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th><th>Resource ID</th><th>Region</th><th>State</th><th>Action</th><th>Reason</th><th>Owner</th>
+            <th>Est. Gross/mo</th><th>Est. Backup/mo</th><th>Est. Net/mo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>EBS</td><td><code>vol-df57092efc4de903b</code></td><td>us-east-1</td><td><span class='badge' style='background:#6d28d9'>PROTECTED</span></td><td>SKIP_PROTECTED</td><td>excluded_by_tag:DoNotDelete=true</td><td>-</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='num'><strong>$0.00</strong></td></tr><tr><td>RDS</td><td><code>dev-sparse-db</code></td><td>us-east-1</td><td><span class='badge' style='background:#b45309'>INDETERMINATE</span></td><td>SKIP_INDETERMINATE</td><td>insufficient_cloudwatch_datapoints</td><td>-</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='num'><strong>$0.00</strong></td></tr><tr><td>RDS</td><td><code>dev-protected-db</code></td><td>us-east-1</td><td><span class='badge' style='background:#6d28d9'>PROTECTED</span></td><td>SKIP_PROTECTED</td><td>rds_deletion_protection_enabled</td><td>dba@example.com</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='num'><strong>$0.00</strong></td></tr><tr><td>S3</td><td><code>dev-analytics-bucket/reports/keep_legal.csv</code></td><td>us-east-1</td><td><span class='badge' style='background:#6d28d9'>PROTECTED</span></td><td>SKIP_PROTECTED</td><td>excluded_by_tag:DoNotDelete=true</td><td>-</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='num'><strong>$0.00</strong></td></tr><tr><td>S3</td><td><code>versioned-logs-bucket/*</code></td><td>us-east-1</td><td><span class='badge' style='background:#6d28d9'>UNSUPPORTED</span></td><td>SKIP_UNSUPPORTED</td><td>versioned_bucket_unsupported:Enabled</td><td>-</td><td class='num'>$0.00</td><td class='num'>$0.00</td><td class='num'><strong>$0.00</strong></td></tr><tr><td>EBS</td><td><code>vol-0e5fc20bd1230bdd1</code></td><td>us-east-1</td><td><span class='badge' style='background:#0f766e'>CLEANED_UP</span></td><td>DELETE_VERIFIED_RESOURCE</td><td>ebs_volume_deleted</td><td>platform-team@example.com</td><td class='num'>$8.00</td><td class='num'>$5.00</td><td class='num'><strong>$3.00</strong></td></tr><tr><td>RDS</td><td><code>dev-idle-db</code></td><td>us-east-1</td><td><span class='badge' style='background:#0f766e'>CLEANED_UP</span></td><td>DELETE_VERIFIED_RESOURCE</td><td>rds_instance_deleted</td><td>platform-team@example.com</td><td class='num'>$30.57</td><td class='num'>$4.75</td><td class='num'><strong>$25.82</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>Recent Audit Log Events (last 9 of 9)</h2>
+      <table>
+        <thead>
+          <tr><th>Timestamp</th><th>Level</th><th>Type</th><th>Resource ID</th><th>Action</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>system</td><td><code></code></td><td>RUN_STARTED</td><td>account_verified_allowlisted</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>ebs</td><td><code>vol-df57092efc4de903b</code></td><td>SKIP_PROTECTED</td><td>excluded_by_tag:DoNotDelete=true</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>WARNING</td><td>rds</td><td><code>dev-sparse-db</code></td><td>SKIP_INDETERMINATE</td><td>insufficient_cloudwatch_datapoints</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>rds</td><td><code>dev-protected-db</code></td><td>SKIP_PROTECTED</td><td>rds_deletion_protection_enabled</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>s3</td><td><code>dev-analytics-bucket/reports/keep_legal.csv</code></td><td>SKIP_PROTECTED</td><td>excluded_by_tag:DoNotDelete=true</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>s3</td><td><code>versioned-logs-bucket/*</code></td><td>SKIP_UNSUPPORTED</td><td>versioned_bucket_unsupported:Enabled</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>ebs</td><td><code>vol-0e5fc20bd1230bdd1</code></td><td>DELETE_VERIFIED_RESOURCE</td><td>ebs_volume_deleted</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>rds</td><td><code>dev-idle-db</code></td><td>DELETE_VERIFIED_RESOURCE</td><td>rds_instance_deleted</td></tr><tr><td><code>2027-04-08T17:07:27.919659Z</code></td><td>INFO</td><td>system</td><td><code></code></td><td>RUN_COMPLETED</td><td>cycle_finished</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>Generated offline by Cloud Hygiene &amp; Cost-Optimization Bot (self-contained HTML, zero external assets).</footer>
+  </div>
+</body>
+</html>
